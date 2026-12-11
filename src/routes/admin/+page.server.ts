@@ -1,8 +1,12 @@
+
 import { scoutQueue } from "$lib";
 import { fail } from "@sveltejs/kit";
 import type { PageServerLoad } from "./$types";
+import { redirect } from '@sveltejs/kit';
 
-export const load: PageServerLoad = () => {
+export const load: PageServerLoad = async ({ locals }) => {
+	const user = locals.user;
+	if (user.role !== 'admin') throw redirect(303, '/');
     let queue = ['scoutQueue'];
     console.log("pageserver: "+queue)
     let poop = 1;

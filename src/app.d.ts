@@ -3,7 +3,10 @@
 declare global {
 	namespace App {
 		// interface Error {}
-		// interface Locals {}
+		interface Locals {
+			user?: typeof auth.$Infer.Session.user;
+			session?: typeof auth.$Infer.Session.session;
+		}
 		// interface PageData {}
 		// interface PageState {}
 		// interface Platform {}

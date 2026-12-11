@@ -1,9 +1,20 @@
-<script lang=ts>
-    let userID = "scout";
-    let inQueue: boolean = false;
+<script lang="ts">
+	import { authClient } from '$lib/auth-client.js';
+
+	const { data } = $props();
+	const user = $derived(data.user);
 </script>
 
-<form method="post" action="?/joinQueue">
-    <input type="hidden" value={userID} name="userID">
-    <button>Match scout</button>
-</form>
+<div class="flex h-screen w-screen flex-col items-center justify-center gap-2 p-4">
+	{#if !user}
+		<button
+			class="h-fit w-full p-4 text-3xl font-bold"
+			onclick={() => authClient.signIn.social({ provider: 'central', callbackURL: '/' })}
+			>Sign In</button
+		>
+	{:else}
+		<button class="h-fit w-full p-4 text-3xl font-bold">Match Scout</button>
+		<!-- join queue on click -->
+		<!-- other buttons -->
+	{/if}
+</div>
