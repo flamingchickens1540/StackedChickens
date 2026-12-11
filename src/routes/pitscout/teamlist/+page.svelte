@@ -1,6 +1,7 @@
 <script lang=ts>
 	import { goto } from "$app/navigation";
 	import { ClipboardList } from "lucide-svelte";
+    import { ArrowBigLeft } from "lucide-svelte";
 
     let teamEvents: {teamKey: number, completed: boolean}[] = [
         {teamKey: 1540, completed: true},
@@ -8,10 +9,16 @@
     ]
 </script>
 
-<center>
+<div class="flex justify-between items-center px-3">
+    <button onclick={() => goto('../')}>
+        <ArrowBigLeft/>
+    </button>
+    <div class="flex flex-col text-center pb-3">
     <h2 class="text-2xl text-white/50 mt-2">Pitscout</h2>
     <h1 class="text-5xl text-xanthous font-bold">Teams</h1>
-</center>
+    </div>
+    <div></div>
+</div>
 
 <div class="p-3">
     <div class="rounded bg-gunmetal text-2xl">

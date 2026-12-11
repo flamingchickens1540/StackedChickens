@@ -1,4 +1,10 @@
 <script lang=ts>
+
+    let data = $props()
+    console.log("data: "+data)
+    console.log("please dont die "+data.queue)
+    let scoutQueue = $derived(data.queue)
+
     type Robot = {teamKey: string, color: 'blue' | 'red'}
     type Match = [Robot, Robot, Robot, Robot, Robot, Robot]
 
@@ -11,10 +17,10 @@
         {teamKey: '', color: 'blue'},
     ]
 
+
     let currentMatch: Match = $state(emptyMatch())
     let nextMatch: Match = $state(emptyMatch())
     let matchKey: string = $state('qm1')
-    let scoutQueue: string[] = $state(['scout1', 'scout2'])
 
     function queueMatch() {
         if (nextMatch.filter((robot) => robot.teamKey == '').length == 0) {
@@ -31,10 +37,6 @@
     function clearRobots() {
         currentMatch = emptyMatch();
     }
-
-    function removeScout(i: number) {
-        scoutQueue.splice(i, 1)
-    } 
 
     function loadEvent() {}
 
@@ -86,9 +88,12 @@
         <div class="bg-eerie-black rounded mt-2">
             {#each scoutQueue, i}
                 <div class="p-1 {i == 0 ? "" : "border-t-1"} border-white/25">
-                    <button class="simple hover:opacity-50 hover:line-through decoration-2 hover:scale-100" onclick={() => removeScout(i)}>
-                        {scoutQueue[i]}
-                    </button>
+                    <form action="?/removeScout" method="post">
+                        <input type="hidden" name="userID" value={scoutQueue[i]}>
+                        <button class="simple hover:opacity-50 hover:line-through decoration-2 hover:scale-100">
+                            {scoutQueue[i]}
+                        </button>
+                    </form>
                 </div>
             {/each}
         </div>
