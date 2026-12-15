@@ -9,6 +9,8 @@
 
 	let actions: string[] = $state([]);
 
+    let teamInfo = $props()
+
 	let data = $state({
 		teamKey: 1540,
 		autoConeSucceed: 0,
@@ -39,7 +41,7 @@
 		</button>
 	</div>
 	{#if stage == 0}
-		<PreMatch />
+		<PreMatch teamInfo={teamInfo}/>
 	{:else if stage == 1}
 		<MatchScoutBtns bind:data stageName="auto" bind:actions />
 	{:else if stage == 2}

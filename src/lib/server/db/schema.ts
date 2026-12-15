@@ -3,9 +3,11 @@ import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
 export * from './auth-schema';
 
 export const robots = sqliteTable('robots', {
-	number: text().primaryKey(),
+	teamKey: text().primaryKey(),
 	name: text().notNull(),
-	type: integer(),
-	card: integer(),
-	RP: integer()
+	autoConeSucceed: integer().notNull().default(0),
+	autoConeFail: integer().notNull().default(0),
+	teleConeSucceed: integer().notNull().default(0),
+	teleConeFail: integer().notNull().default(0),
+	notes: text({mode:"json"}).notNull(),
 });
