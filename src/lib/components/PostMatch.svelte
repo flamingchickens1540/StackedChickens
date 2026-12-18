@@ -1,24 +1,25 @@
 <script>
-	import { goto } from "$app/navigation";
-	import Rating from "./Rating.svelte";
-	import TextArea from "./TextArea.svelte";
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import Rating from './Rating.svelte';
+	import TextArea from './TextArea.svelte';
 
-    let { data = $bindable() } = $props()
+	let { data = $bindable() } = $props();
 
-    function submit() {
-        goto('.')
-    }
-
+	async function submit() {
+		const res = await fetch('/api/submit', {
+			method: 'POST',
+			body: JSON.stringify(data)
+		});
+		if (res.ok) goto(resolve('/'));
+	}
 </script>
 
 <div class="px-3">
-    <Rating label="Driver Skill" bind:val={data.driverRating}/>
-    <TextArea label="Notes" content={data.notes}/>
+	<Rating label="Driver Skill" bind:val={data.driverRating} />
+	<TextArea label="Notes" content={data.notes} />
 
-    <center>
-        <button class="simple bg-gunmetal rounded p-3 mt-3 text-xl" onclick={submit}>
-            Submit
-        </button>
-    </center>
-
+	<center>
+		<button class="simple mt-3 rounded bg-gunmetal p-3 text-xl" onclick={submit}> Submit </button>
+	</center>
 </div>

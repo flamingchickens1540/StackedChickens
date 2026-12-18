@@ -1,3 +1,15 @@
-// place files you want to import through the `$lib` alias in this folder.
+export type QueuedScout = {
+	id: string;
+	name: string;
+	robot: { teamKey: string; color: string } | null;
+};
+export let scoutQueue: QueuedScout[] = [];
+export let currentMatchKey: string = 'QM1';
 
-export const scoutQueue: string[] = []
+export function updateQueue(newQueue: QueuedScout[]) {
+	scoutQueue = newQueue;
+}
+
+export function updateMatchKey(newKey: string) {
+	currentMatchKey = newKey;
+}

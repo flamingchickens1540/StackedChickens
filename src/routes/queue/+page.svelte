@@ -1,13 +1,16 @@
-<script lang=ts>
-    let userID = "scout";
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { invalidateAll } from '$app/navigation';
+
+	onMount(() => {
+		const interval = setInterval(() => invalidateAll(), 1000);
+		return () => clearInterval(interval);
+	});
 </script>
 
-<div class="h-dvh w-full flex flex-col place-content-center text-center p-3">
-    <h1 class="text-6xl">In Queue</h1>
-    <form action="?/leaveQueue" method="post">
-        <input type="hidden" value={userID} name="userID">
-        <button class="bg-gunmetal p-2 mt-4 text-4xl">
-            Leave Queue
-        </button>
-    </form>
+<div class="flex h-dvh w-full flex-col place-content-center p-3 text-center">
+	<h1 class="text-6xl">In Queue</h1>
+	<form action="?/leaveQueue" method="post">
+		<button class="mt-4 bg-gunmetal p-2 text-4xl"> Leave Queue </button>
+	</form>
 </div>

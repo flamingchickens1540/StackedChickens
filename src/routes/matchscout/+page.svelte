@@ -9,10 +9,10 @@
 
 	let actions: string[] = $state([]);
 
-    let teamInfo = $props()
+	let { data: teamInfo } = $props();
 
 	let data = $state({
-		teamKey: 1540,
+		teamKey: teamInfo.teamKey,
 		autoConeSucceed: 0,
 		autoConeFail: 0,
 		teleConeSucceed: 0,
@@ -31,7 +31,13 @@
 		</button>
 		<div class="flex flex-col pb-3 text-center">
 			<h2 class="mt-2 text-2xl text-white/50">{stageNames[stage]}</h2>
-			<h1 class="text-xanthous text-5xl font-bold">{data.teamKey}</h1>
+			<h1
+				class="text-5xl font-bold {teamInfo.color == 'red'
+					? 'text-imperial-red'
+					: 'text-steel-blue'}"
+			>
+				{data.teamKey}
+			</h1>
 		</div>
 		<button
 			onclick={stage < 3 ? () => stage++ : () => {}}
@@ -41,7 +47,7 @@
 		</button>
 	</div>
 	{#if stage == 0}
-		<PreMatch teamInfo={teamInfo}/>
+		<PreMatch {teamInfo} />
 	{:else if stage == 1}
 		<MatchScoutBtns bind:data stageName="auto" bind:actions />
 	{:else if stage == 2}
