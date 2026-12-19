@@ -1,6 +1,7 @@
 import { json, error, type RequestHandler } from '@sveltejs/kit';
 import { scoutMatch } from '$lib/server/db/index.js';
 import { currentMatchKey } from '$lib';
+import { api } from '$lib/central_api';
 
 const countFields = ['autoConeSucceed', 'autoConeFail', 'teleConeSucceed', 'teleConeFail'] as const;
 
@@ -32,5 +33,12 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		error(404, 'Robot not found');
 	}
 
+	await api('/updateCoins', {
+		method: 'POST',
+		body: JSON.stringify({
+			userID: locals.user.id,
+			coins: locals.user.coins + 10
+		})
+	});
 	return json({ success: true });
 };
