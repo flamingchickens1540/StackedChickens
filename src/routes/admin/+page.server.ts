@@ -17,8 +17,9 @@ export const actions = {
 		if (idx !== -1) scoutQueue.splice(idx, 1);
 	},
 	queueMatch: async ({ request }) => {
-		const robotsRaw = (await request.formData()).get('robots');
-		const newKey = (await request.formData()).get('key');
+		const form = await request.formData();
+		const robotsRaw = form.get('robots');
+		const newKey = form.get('key');
 		if (typeof robotsRaw !== 'string') return fail(400, { message: 'missing robots' });
 		else if (typeof newKey !== 'string') return fail(400, { message: 'missing key' });
 		updateMatchKey(newKey);
@@ -37,6 +38,7 @@ export const actions = {
 		}
 		robots.slice(0, newQueue.length).forEach((r: QueuedScout['robot'], i: number) => {
 			newQueue[i].robot = r;
+			newQueue[i].matchKey = newKey;
 		});
 		updateQueue(newQueue);
 	}

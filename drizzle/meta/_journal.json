@@ -22,6 +22,13 @@
       "when": 1796173741784,
       "tag": "0002_normal_black_panther",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797668722626,
+      "tag": "0003_true_thaddeus_ross",
+      "breakpoints": true
     }
   ]
 }

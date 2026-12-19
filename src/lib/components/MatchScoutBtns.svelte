@@ -11,7 +11,8 @@
 	}
 
 	function undoData() {
-		data[actions.pop()]--;
+		const last = actions.pop();
+		if (last) data[last]--;
 	}
 </script>
 

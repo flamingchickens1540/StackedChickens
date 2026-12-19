@@ -1,6 +1,5 @@
 <script lang=ts>
     let { stage = $bindable(), teamInfo } = $props()
-    console.log(teamInfo.teamKey)
 </script>
 
 <div class="grid grid-rows-6 p-3 gap-3 flex-grow-2">

@@ -2,6 +2,7 @@ export type QueuedScout = {
 	id: string;
 	name: string;
 	robot: { teamKey: string; color: string } | null;
+	matchKey: string | null;
 };
 export let scoutQueue: QueuedScout[] = [];
 export let currentMatchKey: string = 'QM1';

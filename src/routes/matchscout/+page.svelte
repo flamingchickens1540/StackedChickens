@@ -7,7 +7,8 @@
 	let stage: number = $state(0);
 	let stageNames: string[] = ['Prematch', 'Auto', 'Tele', 'Postmatch'];
 
-	let actions: string[] = $state([]);
+	let autoActions: string[] = $state([]);
+	let teleActions: string[] = $state([]);
 
 	let { data: teamInfo } = $props();
 
@@ -17,6 +18,7 @@
 		autoConeFail: 0,
 		teleConeSucceed: 0,
 		teleConeFail: 0,
+		driverRating: 0,
 		notes: ''
 	});
 </script>
@@ -47,12 +49,12 @@
 		</button>
 	</div>
 	{#if stage == 0}
-		<PreMatch {teamInfo} />
+		<PreMatch bind:stage {teamInfo} />
 	{:else if stage == 1}
-		<MatchScoutBtns bind:data stageName="auto" bind:actions />
+		<MatchScoutBtns bind:data stageName="auto" bind:actions={autoActions} />
 	{:else if stage == 2}
-		<MatchScoutBtns bind:data stageName="tele" bind:actions />
+		<MatchScoutBtns bind:data stageName="tele" bind:actions={teleActions} />
 	{:else if stage == 3}
-		<PostMatch />
+		<PostMatch bind:data />
 	{/if}
 </div>
